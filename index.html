@@ -905,6 +905,109 @@
   <!-- Script Principal Consolidado -->
   <script>
     /* ==========================================================================
+       GENERADOR DE IMÁGENES DEMOSTRATIVAS (NO REALES / ILUSTRATIVAS) POR PROYECTO
+       ========================================================================== */
+    function createDemoIllustrationDataUri(projectKey) {
+      const demos = {
+        tienda: {
+          accent: '#22D3EE',
+          secondary: '#10B981',
+          tag: 'DEMO ILUSTRATIVA · TIENDA & CATÁLOGO',
+          headline: 'Vitrina Autoadministrable + Carrito',
+          sub: 'Ejemplo conceptual de estructura visual (no corresponde a un cliente real)',
+          cards: [
+            { title: 'Ítem Demo #01', price: '$24.500', badge: 'Stock: 18' },
+            { title: 'Ítem Demo #02', price: '$38.900', badge: 'Destacado' },
+            { title: 'Ítem Demo #03', price: '$19.200', badge: 'Nuevo' },
+          ],
+        },
+        marca: {
+          accent: '#818CF8',
+          secondary: '#22D3EE',
+          tag: 'DEMO ILUSTRATIVA · WEB & AGENDA',
+          headline: 'Presentación Institucional + Turnos',
+          sub: 'Ejemplo conceptual de estructura visual (no corresponde a un cliente real)',
+          cards: [
+            { title: 'Servicios Clave', price: 'Sección 01', badge: 'Claridad' },
+            { title: 'Agenda Online', price: 'Sección 02', badge: 'Turnos' },
+            { title: 'Contacto Directo', price: 'Sección 03', badge: 'Consultas' },
+          ],
+        },
+        panel: {
+          accent: '#10B981',
+          secondary: '#22D3EE',
+          tag: 'DEMO ILUSTRATIVA · PANEL OPERATIVO',
+          headline: 'Tablero de Stock, Pedidos y Métricas',
+          sub: 'Ejemplo conceptual de estructura visual (no corresponde a un cliente real)',
+          cards: [
+            { title: 'Pedidos del Día', price: '34 activos', badge: '+18%' },
+            { title: 'Inventario', price: '412 ítems', badge: 'Sincronizado' },
+            { title: 'Reportes', price: 'Tiempo real', badge: 'Exportable' },
+          ],
+        },
+        landing: {
+          accent: '#FBBF24',
+          secondary: '#818CF8',
+          tag: 'DEMO ILUSTRATIVA · LANDING PAGE',
+          headline: 'Propuesta Directa + Captación de Leads',
+          sub: 'Ejemplo conceptual de estructura visual (no corresponde a un cliente real)',
+          cards: [
+            { title: 'Promesa Central', price: 'Hero 01', badge: 'Impacto' },
+            { title: 'Beneficios Clave', price: 'Bloque 02', badge: 'Confianza' },
+            { title: 'Llamado a Acción', price: 'CTA 03', badge: 'Conversión' },
+          ],
+        },
+      };
+
+      const d = demos[projectKey] || demos.tienda;
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#070B14"/>
+              <stop offset="55%" stop-color="#0E172A"/>
+              <stop offset="100%" stop-color="#111827"/>
+            </linearGradient>
+            <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="${d.accent}"/>
+              <stop offset="100%" stop-color="${d.secondary}"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="440" rx="20" fill="url(#bg)"/>
+          <rect x="24" y="24" width="852" height="392" rx="16" fill="rgba(15,23,42,0.72)" stroke="${d.accent}" stroke-opacity="0.35" stroke-width="1.5"/>
+          <rect x="48" y="48" width="340" height="26" rx="13" fill="${d.accent}" fill-opacity="0.16"/>
+          <text x="64" y="65" fill="${d.accent}" font-family="monospace" font-size="13" font-weight="700">${d.tag}</text>
+          <text x="48" y="112" fill="#F8FAFC" font-family="sans-serif" font-size="30" font-weight="700">${d.headline}</text>
+          <text x="48" y="142" fill="#94A3B8" font-family="sans-serif" font-size="15">${d.sub}</text>
+          <rect x="48" y="162" width="180" height="4" rx="2" fill="url(#bar)"/>
+
+          <rect x="48" y="192" width="254" height="186" rx="14" fill="#060A13" stroke="rgba(255,255,255,0.12)"/>
+          <rect x="66" y="210" width="96" height="22" rx="6" fill="${d.accent}" fill-opacity="0.18"/>
+          <text x="76" y="225" fill="${d.accent}" font-family="monospace" font-size="12">${d.cards[0].badge}</text>
+          <rect x="66" y="246" width="218" height="58" rx="10" fill="rgba(255,255,255,0.04)"/>
+          <text x="66" y="330" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="700">${d.cards[0].title}</text>
+          <text x="66" y="356" fill="${d.secondary}" font-family="monospace" font-size="17" font-weight="700">${d.cards[0].price}</text>
+
+          <rect x="323" y="192" width="254" height="186" rx="14" fill="#060A13" stroke="rgba(255,255,255,0.12)"/>
+          <rect x="341" y="210" width="96" height="22" rx="6" fill="${d.secondary}" fill-opacity="0.18"/>
+          <text x="351" y="225" fill="${d.secondary}" font-family="monospace" font-size="12">${d.cards[1].badge}</text>
+          <rect x="341" y="246" width="218" height="58" rx="10" fill="rgba(255,255,255,0.04)"/>
+          <text x="341" y="330" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="700">${d.cards[1].title}</text>
+          <text x="341" y="356" fill="${d.accent}" font-family="monospace" font-size="17" font-weight="700">${d.cards[1].price}</text>
+
+          <rect x="598" y="192" width="254" height="186" rx="14" fill="#060A13" stroke="rgba(255,255,255,0.12)"/>
+          <rect x="616" y="210" width="106" height="22" rx="6" fill="rgba(255,255,255,0.09)"/>
+          <text x="626" y="225" fill="#E2E8F0" font-family="monospace" font-size="12">${d.cards[2].badge}</text>
+          <rect x="616" y="246" width="218" height="58" rx="10" fill="rgba(255,255,255,0.04)"/>
+          <text x="616" y="330" fill="#F8FAFC" font-family="sans-serif" font-size="18" font-weight="700">${d.cards[2].title}</text>
+          <text x="616" y="356" fill="#E2E8F0" font-family="monospace" font-size="17" font-weight="700">${d.cards[2].price}</text>
+        </svg>
+      `.trim();
+
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    /* ==========================================================================
        CONFIGURACIÓN CENTRAL FNS (EDITÁ AQUÍ TUS DATOS, REDES E IMÁGENES)
        ========================================================================== */
     const FNS_CONFIG = {
@@ -918,23 +1021,23 @@
       year: '2026',
       projects: {
         tienda: {
-          customImage: '',
-          demoCaption: 'Vista ilustrativa interactiva (PC / Móvil) — ejemplo conceptual.',
+          image: createDemoIllustrationDataUri('tienda'),
+          demoCaption: 'Imagen demostrativa conceptual (sin datos de clientes reales).',
           previewDomain: 'demo-tienda.fns.digital',
         },
         marca: {
-          customImage: '',
-          demoCaption: 'Vista ilustrativa interactiva (PC / Móvil) — ejemplo conceptual.',
+          image: createDemoIllustrationDataUri('marca'),
+          demoCaption: 'Imagen demostrativa conceptual (sin datos de clientes reales).',
           previewDomain: 'demo-marca.fns.digital',
         },
         panel: {
-          customImage: '',
-          demoCaption: 'Vista ilustrativa interactiva (PC / Móvil) — ejemplo conceptual.',
+          image: createDemoIllustrationDataUri('panel'),
+          demoCaption: 'Imagen demostrativa conceptual (sin datos de clientes reales).',
           previewDomain: 'demo-panel.fns.digital',
         },
         landing: {
-          customImage: '',
-          demoCaption: 'Vista ilustrativa interactiva (PC / Móvil) — ejemplo conceptual.',
+          image: createDemoIllustrationDataUri('landing'),
+          demoCaption: 'Imagen demostrativa conceptual (sin datos de clientes reales).',
           previewDomain: 'demo-landing.fns.digital',
         },
       },
@@ -1047,9 +1150,11 @@
 
     /* ==========================================================================
        VENTANA TIPO NAVEGADOR + MOCKUP ILUSTRATIVO ADAPTADO A CADA RUBRO
+       (HTML/CSS puro: sin imágenes externas. Para usar una captura propia,
+        agregá `customImage: 'ruta.jpg'` dentro de FNS_CONFIG.projects.<clave>)
        ========================================================================== */
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    if (typeof escapeHtml !== 'function') {
+      window.escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
     const MK_LABELS = {
@@ -1190,9 +1295,7 @@
       win.querySelectorAll('[data-mk-view]').forEach((x) => {
         const on = x === b;
         x.setAttribute('aria-pressed', String(on));
-        x.classList.toggle('bg-cyan-500/20', on);
-        x.classList.toggle('text-cyan-300', on);
-        x.classList.toggle('text-slate-500', !on);
+        x.classList.toggle('bg-cyan-500/20', on); x.classList.toggle('text-cyan-300', on); x.classList.toggle('text-slate-500', !on);
       });
     });
 
@@ -1667,6 +1770,15 @@
       // Validación y generación de enlace de WhatsApp en Formulario de Contacto
       const contactForm = document.getElementById('fns-contact-form');
       const feedbackBox = document.getElementById('form-feedback');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
       function renderFeedback(html, isError) {
         if (!feedbackBox) return;
